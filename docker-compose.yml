@@ -1,0 +1,25 @@
+version:  '3.8'
+
+services:
+  #Node.jsアプリケーションサービス
+  app:
+    build:  .
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=db
+      - DB_USER=root
+      - DB_PASSWORD=1q2w3e4r
+      - DB_NAME=tododb
+    depends_on:
+      - db
+  #MySQLデータベースのサービス
+  db:
+    image:  mysql:8.0
+    restart:  always
+    environment:
+      MYSQL_ROOT_PASSWORD:  1q2w3e4r
+      MYSQL_DATABASE: tododb
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+
